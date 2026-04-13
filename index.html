@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beautiful Home for Sale — Treasure Island, FL</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #1a1a1a; background: #fff; }
+
+    /* HERO */
+    .hero { background: linear-gradient(135deg, #e8f4fd 0%, #f0faf6 100%); padding: 3.5rem 2rem 2.5rem; text-align: center; border-bottom: 1px solid #e5e7eb; }
+    .price-tag { display: inline-block; background: #1D9E75; color: #fff; font-size: 13px; font-weight: 600; padding: 6px 18px; border-radius: 20px; margin-bottom: 1.2rem; letter-spacing: 0.04em; }
+    .hero h1 { font-size: 32px; font-weight: 600; color: #111; margin-bottom: 0.5rem; }
+    .hero .address { font-size: 16px; color: #6b7280; margin-bottom: 1.8rem; }
+    .features-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .feat-pill { background: #fff; border: 1px solid #e5e7eb; border-radius: 20px; padding: 7px 16px; font-size: 13px; color: #4b5563; display: flex; align-items: center; gap: 6px; }
+
+    /* PHOTOS */
+    .photo-section { padding: 2.5rem 2rem; background: #f9fafb; }
+    .photo-section h2 { font-size: 20px; font-weight: 600; margin-bottom: 1.2rem; color: #374151; }
+    .photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+    .photo-grid img { width: 100%; height: 200px; object-fit: cover; border-radius: 10px; border: 1px solid #e5e7eb; }
+
+    /* ABOUT */
+    .about-section { padding: 2.5rem 2rem; background: #fff; }
+    .about-section h2 { font-size: 22px; font-weight: 600; margin-bottom: 1rem; }
+    .about-section p { font-size: 16px; color: #4b5563; line-height: 1.8; }
+    .details-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 14px; margin-top: 2rem; }
+    .detail-card { background: #f0faf6; border-radius: 10px; padding: 1.2rem; text-align: center; }
+    .detail-card .val { font-size: 24px; font-weight: 700; color: #1D9E75; }
+    .detail-card .lbl { font-size: 13px; color: #6b7280; margin-top: 5px; }
+
+    /* CONTACT */
+    .contact-section { padding: 2.5rem 2rem; background: #f9fafb; border-top: 1px solid #e5e7eb; }
+    .contact-section h2 { font-size: 22px; font-weight: 600; margin-bottom: 0.4rem; }
+    .contact-section .sub { font-size: 15px; color: #6b7280; margin-bottom: 1.8rem; }
+    .agents-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 2rem; }
+    .agent-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 1.1rem 1.4rem; display: flex; align-items: center; gap: 14px; }
+    .avatar { width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 15px; flex-shrink: 0; }
+    .avatar.teal { background: #d1fae5; color: #065f46; }
+    .avatar.blue { background: #dbeafe; color: #1e40af; }
+    .agent-info p { font-size: 15px; font-weight: 600; margin-bottom: 3px; }
+    .agent-info a { font-size: 14px; color: #1D9E75; text-decoration: none; }
+    .agent-info a:hover { text-decoration: underline; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-grid .full { grid-column: 1 / -1; }
+    input, textarea { width: 100%; padding: 11px 14px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 15px; font-family: inherit; background: #fff; color: #111; resize: none; transition: border-color 0.2s; }
+    input:focus, textarea:focus { outline: none; border-color: #1D9E75; box-shadow: 0 0 0 3px rgba(29,158,117,0.1); }
+    .submit-btn { margin-top: 14px; width: 100%; padding: 13px; background: #1D9E75; color: #fff; border: none; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+    .submit-btn:hover { background: #0F6E56; }
+    .success-msg { display: none; background: #d1fae5; color: #065f46; border-radius: 8px; padding: 14px 18px; margin-top: 14px; font-size: 15px; text-align: center; }
+
+    /* FOOTER */
+    footer { padding: 1.8rem 2rem; text-align: center; font-size: 13px; color: #9ca3af; border-top: 1px solid #e5e7eb; background: #fff; line-height: 1.8; }
+
+    /* RESPONSIVE */
+    @media (max-width: 560px) {
+      .hero h1 { font-size: 24px; }
+      .agents-row { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-grid .full { grid-column: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="price-tag">For Sale — $1,189,000</div>
+    <h1>Beautiful Home in Treasure Island</h1>
+    <p class="address">600 115th Avenue, Treasure Island, FL 33706</p>
+    <div class="features-row">
+      <div class="feat-pill">🛏 3+ Bedrooms</div>
+      <div class="feat-pill">🚿 2+ Bathrooms</div>
+      <div class="feat-pill">🏊 Pool</div>
+      <div class="feat-pill">🚗 Garage</div>
+      <div class="feat-pill">🌿 Large Backyard</div>
+      <div class="feat-pill">✨ Recently Renovated</div>
+    </div>
+  </div>
+
+  <!-- PHOTOS -->
+  <div class="photo-section">
+    <h2>Photos</h2>
+    <div class="photo-grid" id="photoGrid">
+      <!-- Replace the lines below with your own <img> tags, e.g.:
+           <img src="photo1.jpg" alt="Front of house">
+           <img src="photo2.jpg" alt="Living room">
+           Place your image files in the same folder as this index.html file.
+      -->
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <div class="about-section">
+    <h2>About this home</h2>
+    <p>Welcome to this stunning recently renovated home nestled in the heart of Treasure Island, FL. This spacious property features an open floor plan filled with natural light, a sparkling private pool, and a large backyard perfect for entertaining. The attached garage and modern upgrades throughout make this a rare turnkey opportunity in one of Florida's most sought-after coastal communities.</p>
+    <div class="details-grid">
+      <div class="detail-card"><div class="val">3+</div><div class="lbl">Bedrooms</div></div>
+      <div class="detail-card"><div class="val">2+</div><div class="lbl">Bathrooms</div></div>
+      <div class="detail-card"><div class="val">Pool</div><div class="lbl">Private</div></div>
+      <div class="detail-card"><div class="val">33706</div><div class="lbl">ZIP Code</div></div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="contact-section">
+    <h2>Get in touch</h2>
+    <p class="sub">Interested? Reach out directly or send a message below.</p>
+    <div class="agents-row">
+      <div class="agent-card">
+        <div class="avatar teal">PS</div>
+        <div class="agent-info">
+          <p>Pravar Srivastava</p>
+          <a href="tel:8134210618">(813) 421-0618</a>
+        </div>
+      </div>
+      <div class="agent-card">
+        <div class="avatar blue">SU</div>
+        <div class="agent-info">
+          <p>Sunny</p>
+          <a href="tel:7325192024">(732) 519-2024</a>
+        </div>
+      </div>
+    </div>
+    <div class="form-grid">
+      <input type="text" placeholder="Your name" id="fname">
+      <input type="text" placeholder="Your email" id="femail">
+      <input type="text" placeholder="Your phone" id="fphone">
+      <input type="text" placeholder="Best time to call" id="ftime">
+      <textarea class="full" rows="4" placeholder="Your message..." id="fmsg"></textarea>
+    </div>
+    <button class="submit-btn" onclick="submitForm()">Send message</button>
+    <div class="success-msg" id="successMsg">Thanks! We'll be in touch with you soon.</div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    600 115th Avenue, Treasure Island, FL 33706 &nbsp;·&nbsp; Listed at $1,189,000<br>
+    Pravar Srivastava: (813) 421-0618 &nbsp;·&nbsp; Sunny: (732) 519-2024
+  </footer>
+
+  <script>
+    function submitForm() {
+      const name = document.getElementById('fname').value.trim();
+      const email = document.getElementById('femail').value.trim();
+      if (!name || !email) { alert('Please enter your name and email.'); return; }
+      document.getElementById('successMsg').style.display = 'block';
+      ['fname','femail','fphone','ftime','fmsg'].forEach(id => document.getElementById(id).value = '');
+    }
+  </script>
+
+</body>
+</html>
